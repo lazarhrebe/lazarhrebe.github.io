@@ -1,41 +1,27 @@
-# Portfolio update
+# Roblox developer portfolio
 
-This is a quieter, more minimal version of the Roblox developer portfolio.
+Minimal dark portfolio starter. Replace the placeholder name, contact details, project descriptions and media before sharing.
 
-## Replace before sharing
-- `YOUR NAME` and `YOURNAME`
-- `you@example.com`
-- `YOUR_USER_ID`
-- `YOUR_GITHUB_USERNAME`
-- Project descriptions, labels, and links
+## Update your site
+Upload the updated `index.html`, `styles.css`, and `script.js` to the root of your existing GitHub Pages repository, replacing the previous versions. Commit to `main`; Pages will redeploy automatically.
 
-## Add media
-Put images in `assets/images/` and videos in `assets/videos/`.
-Replace a `.project-visual` placeholder in `index.html` with an image:
+## Add project media
+Put screenshots in `assets/images/` and videos in `assets/videos/`. Replace a `.media-placeholder` block in `index.html` with:
 
 ```html
-<div class="project-visual">
-  <img src="assets/images/project-one.jpg" alt="Screenshot of project one">
-</div>
+<img class="project-image" src="assets/images/project.jpg" alt="Project screenshot">
 ```
 
 Add this to `styles.css`:
 
 ```css
-.project-visual img, .project-visual video {
-  width: 100%;
-  height: 100%;
-  min-height: 190px;
-  object-fit: cover;
+.project-image {
   display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid #303030;
 }
 ```
 
-For a video, use a `<video src="assets/videos/demo.mp4" controls muted playsinline></video>` element inside `.project-visual`.
-
-## Publish the update
-1. Open your GitHub repository.
-2. Open each changed file and use the pencil icon to edit it, or use **Add file → Upload files** to upload the new `index.html`, `styles.css`, `script.js`, and `README.md`.
-3. Keep the `assets` folder if you add media.
-4. Commit the changes to `main`.
-5. GitHub Pages will redeploy automatically.
+For video, use a `<video class="project-image" src="assets/videos/demo.mp4" controls muted playsinline></video>`.
