@@ -1,79 +1,41 @@
-# Roblox Developer Portfolio
+# Portfolio update
 
-A minimal dark portfolio starter built with plain HTML, CSS, and JavaScript. It can be hosted for free with GitHub Pages.
+This is a quieter, more minimal version of the Roblox developer portfolio.
 
-## 1. Personalize the site
+## Replace before sharing
+- `YOUR NAME` and `YOURNAME`
+- `you@example.com`
+- `YOUR_USER_ID`
+- `YOUR_GITHUB_USERNAME`
+- Project descriptions, labels, and links
 
-Open `index.html` and replace:
-- `YOURNAME` with your display name or developer alias.
-- `you@example.com` with your contact email.
-- `YOUR_USER_ID` with your Discord user ID (or replace the Discord link).
-- Project titles, descriptions, tags, and links with accurate information about your work.
-
-Update the experience text in the About section to match your actual experience.
-
-## 2. Add project media
-
-For each project, place a screenshot in `assets/images/` or a short compressed MP4 in `assets/videos/`.
-
-To use a screenshot, replace the relevant `<div class="project-media ...">...</div>` in `index.html` with:
+## Add media
+Put images in `assets/images/` and videos in `assets/videos/`.
+Replace a `.project-visual` placeholder in `index.html` with an image:
 
 ```html
-<div class="project-media">
-  <img src="assets/images/my-project.jpg" alt="Screenshot of my Roblox project">
+<div class="project-visual">
+  <img src="assets/images/project-one.jpg" alt="Screenshot of project one">
 </div>
 ```
 
-Then add this CSS rule to `styles.css`:
+Add this to `styles.css`:
 
 ```css
-.project-media img {
+.project-visual img, .project-visual video {
   width: 100%;
   height: 100%;
-  min-height: 245px;
+  min-height: 190px;
   object-fit: cover;
   display: block;
 }
 ```
 
-For a video, use:
+For a video, use a `<video src="assets/videos/demo.mp4" controls muted playsinline></video>` element inside `.project-visual`.
 
-```html
-<div class="project-media">
-  <video src="assets/videos/my-demo.mp4" autoplay muted loop playsinline controls></video>
-</div>
-```
-
-And add:
-
-```css
-.project-media video {
-  width: 100%;
-  height: 100%;
-  min-height: 245px;
-  object-fit: cover;
-  display: block;
-}
-```
-
-For larger videos, YouTube or another video host is usually better than committing large MP4 files to GitHub.
-
-## 3. Publish with GitHub Pages
-
-1. Sign in at https://github.com/ and create a new **public** repository named `YOUR-GITHUB-USERNAME.github.io`.
-2. Extract this ZIP on your computer.
-3. Open the repository on GitHub and choose **Add file → Upload files**.
-4. Upload the contents of the `roblox-portfolio` folder (the files and folders inside it, not the outer folder).
-5. Commit the upload.
-6. Open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**.
-7. Select `main` and `/ (root)`, then save.
-8. Your site should appear at `https://YOUR-GITHUB-USERNAME.github.io/` after GitHub finishes deploying.
-
-You can edit the files locally in VS Code and push changes later, or upload changed files directly through GitHub.
-
-## Before sharing
-
-- Replace every placeholder and remove any project you cannot publicly showcase.
-- Get permission before showing client-owned work, footage, or code.
-- Make sure project descriptions clearly say what you personally implemented.
-- Test the website on both desktop and mobile.
+## Publish the update
+1. Open your GitHub repository.
+2. Open each changed file and use the pencil icon to edit it, or use **Add file → Upload files** to upload the new `index.html`, `styles.css`, `script.js`, and `README.md`.
+3. Keep the `assets` folder if you add media.
+4. Commit the changes to `main`.
+5. GitHub Pages will redeploy automatically.
