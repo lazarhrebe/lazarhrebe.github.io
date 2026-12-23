@@ -1,0 +1,95 @@
+{
+  "projects": [
+    {
+      "id": "yoink-and-yeet",
+      "title": "Yoink & Yeet",
+      "cardDescription": "A multiplayer lasso game focused on catching, pulling, and launching other players.",
+      "description": "A multiplayer lasso game built around catching, pulling, and launching other players.",
+      "url": "https://www.roblox.com/games/87147384958276/Yoink-and-Yeet-Legacy",
+      "externalLinkLabel": "View on Roblox",
+      "contributionsIntro": "I handled all of the programming for the game, building its gameplay and supporting systems from the ground up.",
+      "contributions": [
+        {
+          "title": "Core gameplay",
+          "description": "Built the complete lasso loop, including charging and throwing, projectile behavior, target capture, pulling, releasing, and launching players."
+        },
+        {
+          "title": "Player systems",
+          "description": "Implemented player states, ragdoll behavior, ability logic, death and respawn flow, and interactions between players."
+        },
+        {
+          "title": "Networking & replication",
+          "description": "Handled server-authoritative gameplay, remote communication, replicated projectile visuals, and client/server coordination."
+        },
+        {
+          "title": "Visuals & feedback",
+          "description": "Programmed client-side lasso visuals, projectile trajectories, ability feedback, and responsive gameplay presentation."
+        }
+      ],
+      "media": {
+        "video": null,
+        "screenshots": [null, null],
+        "note": "Replace these placeholders with a gameplay recording and screenshots from the project."
+      },
+      "nextProjectId": "alien-grocery"
+    },
+    {
+      "id": "alien-grocery",
+      "title": "Alien Grocery",
+      "cardDescription": "A chaotic grocery store experience with customers, checkout, experiments, and shared objectives.",
+      "description": "A cooperative store experience where players serve customers, complete experiments, and work toward shared goals.",
+      "contributionsIntro": "I handled all of the programming for this project, building and connecting the systems behind the experience.",
+      "contributions": [
+        {
+          "title": "Customer systems",
+          "description": "Implemented customer stages and behavior, customer interactions, and the flow that moves customers through the store."
+        },
+        {
+          "title": "Store gameplay",
+          "description": "Built checkout flow, payment confirmation, tool interactions, tasks, and other gameplay features used by players."
+        },
+        {
+          "title": "Events & progression",
+          "description": "Implemented changing events and shared team funds to support the cooperative gameplay loop."
+        },
+        {
+          "title": "UI integration",
+          "description": "Connected player-facing interfaces and feedback to the underlying customer, checkout, and gameplay systems."
+        }
+      ],
+      "media": {
+        "video": null,
+        "screenshots": [null, null],
+        "note": "Replace these placeholders with a gameplay recording and screenshots from the project."
+      },
+      "nextProjectId": "ui-work"
+    },
+    {
+      "id": "ui-work",
+      "title": "UI & Interaction",
+      "cardDescription": "Player-facing interfaces and interaction flows designed to be clear, responsive, and easy to use.",
+      "description": "A selection of interface work and player-facing features built for Roblox experiences.",
+      "contributionsIntro": "I handled the programming and implementation of these interfaces, connecting player-facing interactions to the underlying gameplay.",
+      "contributions": [
+        {
+          "title": "Interface functionality",
+          "description": "Built gameplay interfaces, ability controls, interaction prompts, and player-facing feedback states."
+        },
+        {
+          "title": "Interaction behavior",
+          "description": "Implemented input handling and the logic that allows players to interact with gameplay features through the UI."
+        },
+        {
+          "title": "Responsive implementation",
+          "description": "Worked on layouts and interface behavior to support different screen sizes and input methods."
+        }
+      ],
+      "media": {
+        "video": null,
+        "screenshots": [null, null],
+        "note": "Replace these placeholders with a gameplay recording and screenshots from the project."
+      },
+      "nextProjectId": null
+    }
+  ]
+}

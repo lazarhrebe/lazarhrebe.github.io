@@ -1,116 +1,55 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Roblox developer portfolio — gameplay programming, systems and UI.">
-  <title>Your Name — Roblox Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Roblox gameplay programmer portfolio — Lazar Hrebeljanović.">
+  <title>lazarhrebe — Roblox Programmer</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar">
-      <a class="brand" href="#top"><span class="brand-mark">Y</span><span>YOUR NAME</span></a>
-      <div class="side-label">PORTFOLIO</div>
-      <nav class="side-nav">
-        <a class="active" href="#work"><span class="nav-symbol">▦</span> Selected work</a>
-        <a href="#about"><span class="nav-symbol">◌</span> About</a>
-        <a href="#contact"><span class="nav-symbol">↗</span> Contact</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <span class="status-dot"></span>
-        Available for projects
+  <header class="topbar">
+    <a class="wordmark" href="index.html">lazarhrebe</a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">ROBLOX PROGRAMMER</p>
+      <h1>Building games<br>that feel good to play.</h1>
+      <p class="intro-copy">I take ownership of the programming on the projects I work on — building the gameplay systems, tools, and UI logic from the ground up. I care about clean architecture, responsive interactions, and the details that make a game feel complete.</p>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section-title"><h2>Selected work</h2><span id="project-count">Loading projects...</span></div>
+      <div id="project-list" aria-live="polite"></div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-title"><h2>About</h2></div>
+      <div class="about-layout">
+        <p class="about-lead">I’m a Roblox developer with around five years of experience, and programming has been my primary responsibility across almost every project I’ve worked on.</p>
+        <div><p class="body-copy">On most projects, I’ve been the sole programmer, responsible for implementing the full set of game systems rather than contributing to just one isolated feature. I enjoy taking features from an initial idea through implementation, with a focus on readable, maintainable Luau and gameplay that feels responsive.</p></div>
       </div>
-    </aside>
+    </section>
 
-    <main id="top">
-      <header class="topbar">
-        <span>Roblox development</span>
-        <a href="#contact">Get in touch <span>↗</span></a>
-      </header>
-
-      <div class="content">
-        <section class="intro">
-          <p class="eyebrow">INDEPENDENT ROBLOX DEVELOPER</p>
-          <h1>Hey, I’m <span>Your Name.</span></h1>
-          <p class="intro-text">I build gameplay systems and interfaces for Roblox experiences. I care about clean code, thoughtful details, and making things feel right in-game.</p>
-          <div class="intro-meta">
-            <span>~5 YEARS WITH LUAU</span>
-            <span>GAMEPLAY · SYSTEMS · UI</span>
-          </div>
-        </section>
-
-        <section class="work section" id="work">
-          <div class="section-heading">
-            <div><p class="eyebrow">A FEW THINGS I’VE WORKED ON</p><h2>Selected work</h2></div>
-            <span class="count">03 PROJECTS</span>
-          </div>
-
-          <article class="project">
-            <div class="project-media">
-              <div class="media-placeholder"><span>01</span><small>ADD GAMEPLAY VIDEO OR IMAGE</small></div>
-            </div>
-            <div class="project-copy">
-              <div class="project-title"><h3>Yoink &amp; Yeet</h3><span>Personal project</span></div>
-              <p>A multiplayer lasso mechanic built around catching, pulling, and throwing other players.</p>
-              <div class="project-tags"><span>Gameplay</span><span>Physics</span><span>Networking</span></div>
-              <a href="#" data-placeholder-link>View project <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="project">
-            <div class="project-media">
-              <div class="media-placeholder media-two"><span>02</span><small>ADD GAMEPLAY VIDEO OR IMAGE</small></div>
-            </div>
-            <div class="project-copy">
-              <div class="project-title"><h3>Alien Grocery</h3><span>Personal project</span></div>
-              <p>A cooperative store experience with customer behavior, checkout, events, tasks, and progression systems.</p>
-              <div class="project-tags"><span>Game systems</span><span>NPCs</span><span>UI</span></div>
-              <a href="#" data-placeholder-link>View project <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="project">
-            <div class="project-media">
-              <div class="media-placeholder media-three"><span>03</span><small>ADD UI SCREENSHOTS OR VIDEO</small></div>
-            </div>
-            <div class="project-copy">
-              <div class="project-title"><h3>UI &amp; Interaction</h3><span>Selected work</span></div>
-              <p>A collection of interfaces, interaction flows, and reusable UI components.</p>
-              <div class="project-tags"><span>UI programming</span><span>Animation</span><span>UX</span></div>
-              <a href="#" data-placeholder-link>View project <span>↗</span></a>
-            </div>
-          </article>
-        </section>
-
-        <section class="section about" id="about">
-          <div class="section-heading"><div><p class="eyebrow">A LITTLE ABOUT ME</p><h2>How I work</h2></div></div>
-          <p class="about-lead">I’ve spent around five years working with Roblox and Luau, across both programming and UI. I like building systems that are easy to understand, extend, and maintain.</p>
-          <div class="skill-list">
-            <div><span>01</span><strong>Gameplay programming</strong><p>Mechanics, abilities, player interactions, physics, and NPC behavior.</p></div>
-            <div><span>02</span><strong>Systems &amp; architecture</strong><p>Modular services, client-server communication, data handling, and reusable systems.</p></div>
-            <div><span>03</span><strong>UI programming</strong><p>Responsive interfaces, interaction flows, animation, and component-based UI.</p></div>
-          </div>
-          <p class="tool-line">Tools I use <span>Luau · Roblox Studio · Rojo · Git · VS Code · Knit · Networker</span></p>
-        </section>
-
-        <section class="section contact" id="contact">
-          <p class="eyebrow">HAVE SOMETHING IN MIND?</p>
-          <h2>Let’s talk.</h2>
-          <p class="contact-copy">If you’re looking for help with a Roblox project, feel free to reach out.</p>
-          <div class="contact-links">
-            <a href="mailto:you@example.com">Email <span>↗</span></a>
-            <a href="https://discord.com/users/YOUR_USER_ID" target="_blank" rel="noreferrer">Discord <span>↗</span></a>
-            <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-          </div>
-        </section>
-        <footer><span>© <span id="year"></span> YOUR NAME</span><a href="#top">Back to top ↑</a></footer>
+    <section class="section contact" id="contact">
+      <div class="section-title"><h2>Contact</h2></div>
+      <p class="body-copy">Interested in working together? Reach out.</p>
+      <a class="email" href="mailto:lazarhrebe@gmail.com">lazarhrebe@gmail.com</a>
+      <div class="social-links">
+        <a class="social-button" href="https://www.roblox.com/users/8421966014/profile" target="_blank" rel="noopener noreferrer" aria-label="Roblox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.1 2.5 21.5 6l-3.6 15.5-15.4-3.6L5.1 2.5Zm4.1 6.2-1.2 5.1 5.1 1.2 1.2-5.1-5.1-1.2Z" fill="currentColor" fill-rule="evenodd"/></svg><span>Roblox</span>
+        </a>
+        <a class="social-button" href="https://discord.com/users/531180808464236555" target="_blank" rel="noopener noreferrer" aria-label="Discord profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.1A18 18 0 0 0 15.3 3.7l-.5 1a16.5 16.5 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.2.8 13.2 1.2 17.1a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a12.8 12.8 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.5-3.1-12Zm-11 9.6c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.6 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z" fill="currentColor"/></svg><span>Discord</span>
+        </a>
+        <a class="social-button" href="https://github.com/lazarhrebe" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.7 2.1 3.4 1.5.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2v2.9c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z" fill="currentColor"/></svg><span>GitHub</span>
+        </a>
       </div>
-    </main>
-  </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> lazarhrebe</footer>
   <script src="script.js"></script>
 </body>
 </html>
