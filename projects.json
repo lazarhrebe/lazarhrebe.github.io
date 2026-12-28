@@ -3,11 +3,20 @@
     {
       "id": "yoink-and-yeet",
       "title": "Yoink & Yeet",
-      "cardDescription": "A multiplayer lasso game focused on catching, pulling, and launching other players.",
-      "description": "A multiplayer lasso game built around catching, pulling, and launching other players.",
-      "url": "https://www.roblox.com/games/87147384958276/Yoink-and-Yeet-Legacy",
-      "externalLinkLabel": "View on Roblox",
-      "contributionsIntro": "I handled all of the programming for the game, building its gameplay and supporting systems from the ground up.",
+      "description": "A multiplayer lasso game focused on catching, pulling, and launching other players.",
+      "link": {
+        "url": "https://www.roblox.com/games/87147384958276/Yoink-and-Yeet-Legacy",
+        "label": "View on Roblox"
+      },
+      "media": {
+        "video": null,
+        "screenshots": [
+          "https://res.cloudinary.com/i3372aab/image/upload/f_auto,q_auto/image_2026-12-23_155846047",
+          "https://res.cloudinary.com/i3372aab/image/upload/f_auto,q_auto/image_2026-12-23_160603830"
+        ]
+      },
+      "nextProjectId": "alien-grocery",
+      "summary": "I programmed the whole game, from the lasso itself to the networking around it.",
       "contributions": [
         {
           "title": "Core gameplay",
@@ -25,20 +34,21 @@
           "title": "Visuals & feedback",
           "description": "Programmed client-side lasso visuals, projectile trajectories, ability feedback, and responsive gameplay presentation."
         }
-      ],
-      "media": {
-        "video": null,
-        "screenshots": [null, null],
-        "note": "Replace these placeholders with a gameplay recording and screenshots from the project."
-      },
-      "nextProjectId": "alien-grocery"
+      ]
     },
     {
       "id": "alien-grocery",
       "title": "Alien Grocery",
-      "cardDescription": "A chaotic grocery store experience with customers, checkout, experiments, and shared objectives.",
-      "description": "A cooperative store experience where players serve customers, complete experiments, and work toward shared goals.",
-      "contributionsIntro": "I handled all of the programming for this project, building and connecting the systems behind the experience.",
+      "description": "A chaotic grocery store experience with customers, checkout, experiments, and shared objectives.",
+      "media": {
+        "video": null,
+        "screenshots": [
+          null,
+          null
+        ]
+      },
+      "nextProjectId": "ui-work",
+      "summary": "I programmed the whole project and connected its systems together.",
       "contributions": [
         {
           "title": "Customer systems",
@@ -56,20 +66,21 @@
           "title": "UI integration",
           "description": "Connected player-facing interfaces and feedback to the underlying customer, checkout, and gameplay systems."
         }
-      ],
-      "media": {
-        "video": null,
-        "screenshots": [null, null],
-        "note": "Replace these placeholders with a gameplay recording and screenshots from the project."
-      },
-      "nextProjectId": "ui-work"
+      ]
     },
     {
       "id": "ui-work",
       "title": "UI & Interaction",
-      "cardDescription": "Player-facing interfaces and interaction flows designed to be clear, responsive, and easy to use.",
-      "description": "A selection of interface work and player-facing features built for Roblox experiences.",
-      "contributionsIntro": "I handled the programming and implementation of these interfaces, connecting player-facing interactions to the underlying gameplay.",
+      "description": "Player-facing interfaces and interaction flows designed to be clear, responsive, and easy to use.",
+      "media": {
+        "video": null,
+        "screenshots": [
+          null,
+          null
+        ]
+      },
+      "nextProjectId": null,
+      "summary": "I built these interfaces and hooked them up to the gameplay underneath.",
       "contributions": [
         {
           "title": "Interface functionality",
@@ -83,13 +94,7 @@
           "title": "Responsive implementation",
           "description": "Worked on layouts and interface behavior to support different screen sizes and input methods."
         }
-      ],
-      "media": {
-        "video": null,
-        "screenshots": [null, null],
-        "note": "Replace these placeholders with a gameplay recording and screenshots from the project."
-      },
-      "nextProjectId": null
+      ]
     }
   ]
 }
