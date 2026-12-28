@@ -1,6 +1,10 @@
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
+if (window.location.pathname.endsWith("/index.html")) {
+  window.history.replaceState(null, "", `/${window.location.hash}`);
+}
+
 async function loadProjects() {
   const response = await fetch("projects.json");
   if (!response.ok) throw new Error("Could not load projects.json");
@@ -24,7 +28,9 @@ function createProjectCard(href, title, description, className = "") {
   return card;
 }
 
-const projectUrl = (project) => `project.html?id=${encodeURIComponent(project.id)}`;
+// Local preview servers need the .html; GitHub Pages doesn't
+const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const projectUrl = (project) => `/${isLocal ? "project.html" : "project"}?id=${encodeURIComponent(project.id)}`;
 
 function renderProjectCards(projects) {
   const list = document.getElementById("project-list");
@@ -148,15 +154,16 @@ function renderProjectPage(projects) {
       createElement("h1", "", "Project not found"),
       createElement("p", "body-copy", "This project doesn't exist or the link is invalid."),
     );
-    page.querySelector("a").href = "index.html#work";
+    page.querySelector("a").href = "/#work";
     return;
   }
 
+  window.history.replaceState(null, "", projectUrl(project));
   document.title = `${project.title} - lazarhrebe`;
   document.querySelector('meta[name="description"]')?.setAttribute("content", project.description);
 
   const back = createElement("a", "back-link", "← All projects");
-  back.href = "index.html#work";
+  back.href = "/#work";
 
   const intro = createElement("section", "project-intro");
   const heading = createElement("div", "title-row");
@@ -178,10 +185,11 @@ function renderProjectPage(projects) {
   } else {
     end.append(createElement("p", "eyebrow", "Back to work"));
 
-    end.append(createProjectCard("index.html#work", "Selected work", "Return to the full selection of projects and experiences."));
+    end.append(createProjectCard("/#work", "Selected work", "Return to the full selection of projects and experiences."));
   }
 
   const mediaSection = renderMedia(project);
+
   page.replaceChildren(back, intro, ...(mediaSection ? [mediaSection] : []), renderSummary(project), end);
 }
 
