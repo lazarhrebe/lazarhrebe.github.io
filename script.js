@@ -69,6 +69,40 @@ function createExternalLink(project) {
   return link;
 }
 
+function getYouTubeId(url) {
+  const { hostname, pathname, searchParams } = new URL(url, window.location.href);
+  const host = hostname.replace(/^(www|m)\./, "");
+
+  if (host === "youtu.be") return pathname.split("/")[1] || null;
+  if (host !== "youtube.com") return null;
+
+  return searchParams.get("v") || pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1] || null;
+}
+
+function createVideo(project) {
+  const url = project.media.video;
+  const youtubeId = getYouTubeId(url);
+
+  if (youtubeId) {
+    const frame = document.createElement("iframe");
+    frame.className = "media media-wide";
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}`;
+    frame.title = `${project.title} video`;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    return frame;
+  }
+
+  const video = document.createElement("video");
+  video.className = "media media-wide";
+  video.controls = true;
+  video.preload = "metadata";
+  video.playsInline = true;
+  video.src = url;
+  return video;
+}
+
 function renderMedia(project) {
   const media = project.media || {};
   const screenshots = (media.screenshots || []).filter(Boolean);
@@ -76,24 +110,11 @@ function renderMedia(project) {
   if (!media.video && screenshots.length === 0) return null;
 
   const section = createElement("section", "detail-section");
-  section.append(createElement("h2", "", "Gameplay & visuals"));
+  section.append(createElement("h2", "", "Media"));
 
   const grid = createElement("div", "media-grid");
 
-  if (media.video) {
-    const video = document.createElement("video");
-    video.className = "media media-wide";
-    video.controls = true;
-    video.preload = "metadata";
-    video.playsInline = true;
-
-    const source = document.createElement("source");
-    source.src = media.video;
-    source.type = "video/mp4";
-
-    video.append(source);
-    grid.append(video);
-  }
+  if (media.video) grid.append(createVideo(project));
 
   screenshots.forEach((src, index) => {
     const link = createElement("a", "media-link");
@@ -207,3 +228,55 @@ loadProjects()
     const page = document.getElementById("project-page");
     if (page) page.textContent = "This project couldn't be loaded. Please refresh the page.";
   });
+
+const copyButton = document.getElementById("copy-discord");
+if (copyButton) {
+  const label = copyButton.querySelector("span");
+  const icon = copyButton.querySelector("svg");
+  const { username } = copyButton.dataset;
+  const original = { text: label.textContent, icon: icon.innerHTML };
+  const copied = {
+    text: "Username copied",
+    icon: '<path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  };
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let timer;
+  let latest = 0;
+
+  // Old content slides up and out, new content slides in from below
+  const swap = async (state) => {
+    const run = ++latest;
+    const duration = reduceMotion.matches ? 0 : 160;
+    const parts = [icon, label];
+
+    const out = parts.map((el) =>
+      el.animate({ opacity: [1, 0], transform: ["translateY(0)", "translateY(-8px)"] }, { duration, easing: "ease-in", fill: "forwards" }),
+    );
+    await Promise.all(out.map((a) => a.finished.catch(() => {})));
+    if (run !== latest) return;
+
+    label.textContent = state.text;
+    icon.innerHTML = state.icon;
+    out.forEach((a) => a.cancel());
+
+    parts.forEach((el) =>
+      el.animate(
+        { opacity: [0, 1], transform: ["translateY(8px)", "translateY(0)"] },
+        { duration: duration * 1.4, easing: "cubic-bezier(.2, .8, .2, 1)" },
+      ),
+    );
+  };
+
+  copyButton.addEventListener("click", async () => {
+    clearTimeout(timer);
+    // Hold the resting width so the button never stretches or shrinks
+    copyButton.style.minWidth = `${copyButton.offsetWidth}px`;
+    try {
+      await navigator.clipboard.writeText(username);
+    } catch {
+      return; // the username is already visible on the button
+    }
+    swap(copied);
+    timer = setTimeout(() => swap(original), 1800);
+  });
+}

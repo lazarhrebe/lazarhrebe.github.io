@@ -1,98 +1,155 @@
 {
   "projects": [
     {
-      "id": "yoink-and-yeet",
-      "title": "Yoink & Yeet",
-      "description": "A multiplayer lasso game focused on catching, pulling, and launching other players.",
+      "id": "roadside-sushi",
+      "title": "Roadside Sushi [Horror]",
+      "description": "A co-op horror game where players work the night shift at a roadside sushi shack, serving customers while things slowly go wrong.",
       "link": {
-        "url": "https://www.roblox.com/games/87147384958276/Yoink-and-Yeet-Legacy",
+        "url": "https://www.roblox.com/games/114533377706788/Road-Side-Sushi",
+        "label": "View on Roblox"
+      },
+      "media": {
+        "video": "https://www.youtube.com/watch?v=WUNZp538T0M",
+        "screenshots": [
+          "https://res.cloudinary.com/i3372aab/image/upload/v1798839759/image_2027-01-01_224234812.png",
+          "https://res.cloudinary.com/i3372aab/image/upload/v1798839764/image_2027-01-01_224241121.png",
+          "https://res.cloudinary.com/i3372aab/image/upload/v1798839776/image_2027-01-01_224250878.png"
+        ]
+      },
+      "nextProjectId": "dont-get-caught",
+      "summary": "I programmed the game's systems in Luau, with server services, client controllers and typed packet networking.",
+      "contributions": [
+        {
+          "title": "Story system",
+          "description": "Each night is a config of ordered events, such as customers, phone calls and scares, run by a server-side sequencer."
+        },
+        {
+          "title": "Sushi & orders",
+          "description": "Players prep ingredients, roll sushi to match each customer's order and restock supplies as they run out."
+        },
+        {
+          "title": "Choices & consequences",
+          "description": "Players vote on key decisions that branch the story, and the wrong call can get the whole crew killed."
+        },
+        {
+          "title": "Interaction system",
+          "description": "Each interaction is its own module, validated on the server with per-player cooldowns, alongside physics-based dragging and throwing."
+        },
+        {
+          "title": "Horror & atmosphere",
+          "description": "Scripted encounters combine jumpscares, camera shake, lighting events and voiced dialogue, with hiding spots for survival."
+        }
+      ]
+    },
+    {
+      "id": "dont-get-caught",
+      "title": "Don't Get Caught [Anomaly]",
+      "description": "A co-op horror game where players run a gas station as aliens, secretly experimenting on human customers without getting caught.",
+      "link": {
+        "url": "https://www.roblox.com/games/91882580242759/DONT-GET-CAUGHT",
         "label": "View on Roblox"
       },
       "media": {
         "video": null,
         "screenshots": [
-          "https://res.cloudinary.com/i3372aab/image/upload/f_auto,q_auto/image_2026-12-23_155846047",
-          "https://res.cloudinary.com/i3372aab/image/upload/f_auto,q_auto/image_2026-12-23_160603830"
+          "https://res.cloudinary.com/i3372aab/image/upload/v1798834414/image_2027-01-01_211330858.png",
+          "https://res.cloudinary.com/i3372aab/image/upload/v1798834527/image_2027-01-01_211526851.png",
+          "https://res.cloudinary.com/i3372aab/image/upload/v1798834538/image_2027-01-01_211537630.png",
+          "https://res.cloudinary.com/i3372aab/image/upload/v1798834563/image_2027-01-01_211602471.png"
         ]
       },
-      "nextProjectId": "alien-grocery",
-      "summary": "I programmed the whole game, from the lasso itself to the networking around it.",
+      "nextProjectId": "revlock",
+      "summary": "I programmed the whole game and built all of its UI, using strict Luau with modular server services and client controllers.",
       "contributions": [
         {
-          "title": "Core gameplay",
-          "description": "Built the complete lasso loop, including charging and throwing, projectile behavior, target capture, pulling, releasing, and launching players."
+          "title": "Story system",
+          "description": "A data-driven event sequencer runs each night, from anomalies to alien invasions, and gameplay can inject events like the boss hiding sequence."
         },
         {
-          "title": "Player systems",
-          "description": "Implemented player states, ragdoll behavior, ability logic, death and respawn flow, and interactions between players."
+          "title": "NPC systems",
+          "description": "Server-owned customers pathfind through their shopping lists and queue at checkout, with some secretly being agents that players must scan and eliminate."
+        },
+        {
+          "title": "Experiments & suspicion",
+          "description": "Players match tools to each customer to run experiments, while line-of-sight checks catch witnesses and spot uncleaned goop."
+        },
+        {
+          "title": "Economy",
+          "description": "One shared, server-managed balance ties experiment earnings to nightly quotas and shelf restocking."
+        },
+        {
+          "title": "Networking & validation",
+          "description": "The server validates key actions like scanning and cleaning, and hands off network ownership when players drag objects."
+        }
+      ]
+    },
+    {
+      "id": "revlock",
+      "title": "RevLock",
+      "description": "A multiplayer bike game where players race around leaving deadly light trails, trying to make everyone else crash.",
+      "media": {
+        "video": null,
+        "screenshots": [
+          "https://res.cloudinary.com/i3372aab/image/upload/v1798836948/Neon_Red_Futuristic_Motorcycle.png",
+          "https://res.cloudinary.com/i3372aab/image/upload/v1798836551/image_2027-01-01_214910049.png",
+          "https://res.cloudinary.com/i3372aab/image/upload/v1798836352/image_2027-01-01_214549006.png"
+        ]
+      },
+      "nextProjectId": "yoink-and-yeet",
+      "summary": "I programmed the game's core systems in strict Luau, from custom bike physics to the netcode and round flow.",
+      "contributions": [
+        {
+          "title": "Bike physics",
+          "description": "A custom fixed-timestep controller handles slopes, jumps, step-ups, and wall sliding using raycasts and blockcasts."
+        },
+        {
+          "title": "Netcode & anti-cheat",
+          "description": "Riders predict their own movement for instant response, while the server checks speed and timing and corrects invalid moves."
+        },
+        {
+          "title": "Replication smoothing",
+          "description": "Other bikes are rendered from buffered snapshots using Hermite interpolation, with short extrapolation when updates arrive late."
+        },
+        {
+          "title": "Trail collision",
+          "description": "The server detects crashes against trail geometry, using a spatial grid for fast lookups and swept checks to stop high-speed tunneling."
+        },
+        {
+          "title": "Round system",
+          "description": "A server-driven loop runs map and mode voting, with each game mode plugged in as its own module."
+        }
+      ]
+    },
+    {
+      "id": "yoink-and-yeet",
+      "title": "Yoink and Yeet",
+      "description": "A multiplayer physics-based game in which players use lassos to catch opponents and launch them off the map.",
+      "link": {
+        "url": "https://www.roblox.com/games/87147384958276/Yoink-and-Yeet",
+        "label": "View on Roblox"
+      },
+      "media": {
+        "video": null,
+        "screenshots": ["https://res.cloudinary.com/i3372aab/image/upload/v1798834811/image_2027-01-01_212010947.png"]
+      },
+      "nextProjectId": null,
+      "summary": "I programmed the whole game and built all of its UI in strict Luau, from the lasso itself to the networking around it.",
+      "contributions": [
+        {
+          "title": "Lasso system",
+          "description": "Hit detection runs on both extension and retraction, pulling caught players along as ragdolls until they're launched."
+        },
+        {
+          "title": "Player states",
+          "description": "One state system manages each player from capture to respawn, including a once-per-life escape minigame."
+        },
+        {
+          "title": "Abilities & events",
+          "description": "An ability system adds variety to combat, while timed random events change the rules across the whole map."
         },
         {
           "title": "Networking & replication",
-          "description": "Handled server-authoritative gameplay, remote communication, replicated projectile visuals, and client/server coordination."
-        },
-        {
-          "title": "Visuals & feedback",
-          "description": "Programmed client-side lasso visuals, projectile trajectories, ability feedback, and responsive gameplay presentation."
-        }
-      ]
-    },
-    {
-      "id": "alien-grocery",
-      "title": "Alien Grocery",
-      "description": "A chaotic grocery store experience with customers, checkout, experiments, and shared objectives.",
-      "media": {
-        "video": null,
-        "screenshots": [
-          null,
-          null
-        ]
-      },
-      "nextProjectId": "ui-work",
-      "summary": "I programmed the whole project and connected its systems together.",
-      "contributions": [
-        {
-          "title": "Customer systems",
-          "description": "Implemented customer stages and behavior, customer interactions, and the flow that moves customers through the store."
-        },
-        {
-          "title": "Store gameplay",
-          "description": "Built checkout flow, payment confirmation, tool interactions, tasks, and other gameplay features used by players."
-        },
-        {
-          "title": "Events & progression",
-          "description": "Implemented changing events and shared team funds to support the cooperative gameplay loop."
-        },
-        {
-          "title": "UI integration",
-          "description": "Connected player-facing interfaces and feedback to the underlying customer, checkout, and gameplay systems."
-        }
-      ]
-    },
-    {
-      "id": "ui-work",
-      "title": "UI & Interaction",
-      "description": "Player-facing interfaces and interaction flows designed to be clear, responsive, and easy to use.",
-      "media": {
-        "video": null,
-        "screenshots": [
-          null,
-          null
-        ]
-      },
-      "nextProjectId": null,
-      "summary": "I built these interfaces and hooked them up to the gameplay underneath.",
-      "contributions": [
-        {
-          "title": "Interface functionality",
-          "description": "Built gameplay interfaces, ability controls, interaction prompts, and player-facing feedback states."
-        },
-        {
-          "title": "Interaction behavior",
-          "description": "Implemented input handling and the logic that allows players to interact with gameplay features through the UI."
-        },
-        {
-          "title": "Responsive implementation",
-          "description": "Worked on layouts and interface behavior to support different screen sizes and input methods."
+          "description": "The server owns the gameplay, and each client renders projectiles and visual feedback to keep it responsive."
         }
       ]
     }

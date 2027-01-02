@@ -205,13 +205,6 @@ h1 {
 /* Contact */
 .contact-content > .body-copy { margin: 0; }
 
-.email {
-  display: inline-block;
-  margin-top: 1px;
-  color: #dedfe2;
-  font-size: 16px;
-}
-
 .social-links {
   display: flex;
   flex-wrap: wrap;
@@ -400,3 +393,8 @@ img.media, video.media { display: block; }
 .work-row dt { font-weight: 500; font-size: 13px; }
 .work-row dd { margin: 0; font-size: 13px; color: var(--muted); }
 @media (max-width: 600px) { .work-row { grid-template-columns: 1fr; gap: 3px; } }
+button.social-button { font-family: inherit; }
+#copy-discord { justify-content: center; overflow: hidden; }
+#copy-discord span { display: inline-block; white-space: nowrap; }
+iframe.media { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 0; }
+video.media, iframe.media { border: none; }
